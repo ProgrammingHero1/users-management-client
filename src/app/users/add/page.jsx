@@ -12,6 +12,7 @@ import {
     TextArea,
     TextField,
 } from "@heroui/react";
+import { redirect } from "next/navigation";
 
 const AddUserPage = () => {
 
@@ -31,6 +32,10 @@ const AddUserPage = () => {
 
         const result = await response.json();
         console.log('after submission:', result);
+
+        if (result.success) {
+            redirect('/users');
+        }
 
     };
 
