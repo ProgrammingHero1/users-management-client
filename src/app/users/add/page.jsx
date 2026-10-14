@@ -15,16 +15,24 @@ import {
 
 const AddUserPage = () => {
 
-    const onSubmit = (e) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const data = {};
-    // Convert FormData to plain object
-    formData.forEach((value, key) => {
-      data[key] = value.toString();
-    });
-    console.log("Form submitted successfully!", data);
-  };
+    const onSubmit = async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        const data = Object.fromEntries(formData.entries());
+        console.log('form data:', data);
+        // 
+        const response = await fetch('http://localhost:5000/users', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data),
+        })
+
+        const result = await response.json();
+        console.log('after submission:', result);
+
+    };
 
     return (
         <div>
@@ -53,11 +61,11 @@ const AddUserPage = () => {
                             <Input placeholder="john@example.com" />
                             <FieldError />
                         </TextField>
-                        
+
                     </FieldGroup>
                     <Fieldset.Actions>
                         <Button type="submit">
-                            
+
                             Save changes
                         </Button>
                         <Button type="reset" variant="secondary">
